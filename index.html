@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AimTrickHead VIP</title>
+  <style>
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    :root{
+      --bg:#06070b;
+      --card:rgba(11,14,22,.82);
+      --line:rgba(255,255,255,.09);
+      --cyan:#7ffcff;
+      --pink:#ff5cb8;
+      --text:#fff;
+      --muted:#a9b6cc;
+      --ok:#67ffb7;
+      --err:#ff6f93;
+    }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0,255,255,.14), transparent 25%),
+        radial-gradient(circle at 85% 15%, rgba(255,0,130,.18), transparent 25%),
+        radial-gradient(circle at 50% 100%, rgba(0,120,255,.16), transparent 30%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background:linear-gradient(transparent, rgba(255,255,255,.03), transparent);
+      background-size:100% 6px;
+      animation:scan 10s linear infinite;
+      opacity:.35;
+    }
+    @keyframes scan{
+      from{transform:translateY(-100%)}
+      to{transform:translateY(100%)}
+    }
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .card{
+      width:min(92vw,440px);
+      border-radius:28px;
+      background:var(--card);
+      border:1px solid rgba(0,255,255,.2);
+      box-shadow:0 0 35px rgba(0,255,255,.10), 0 0 70px rgba(255,0,140,.08);
+      overflow:hidden;
+      backdrop-filter:blur(14px);
+    }
+    .top{
+      padding:22px 20px 14px;
+      border-bottom:1px solid var(--line);
+      position:relative;
+    }
+    .logo{
+      width:54px;height:54px;border-radius:16px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#00dcff,#9700ff,#ff0077);
+      box-shadow:0 0 22px rgba(151,0,255,.3);
+      font-size:24px;
+      margin-bottom:14px;
+    }
+    .title{
+      margin:0;
+      font-size:28px;
+      color:var(--cyan);
+      text-shadow:0 0 12px rgba(0,255,255,.35);
+    }
+    .sub{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+    .content{padding:18px}
+    .input{
+      width:100%;
+      height:54px;
+      border:none;
+      outline:none;
+      border-radius:16px;
+      padding:0 14px;
+      color:#fff;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      font-size:15px;
+    }
+    .btn{
+      width:100%;
+      height:54px;
+      margin-top:14px;
+      border:none;
+      border-radius:16px;
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      background:linear-gradient(90deg,#00cfff,#8b00ff,#ff0077);
+      background-size:200% 100%;
+      animation:moveBtn 5s linear infinite;
+      box-shadow:0 0 20px rgba(139,0,255,.25);
+    }
+    @keyframes moveBtn{
+      0%{background-position:0 50%}
+      100%{background-position:200% 50%}
+    }
+    .msg{
+      min-height:22px;
+      margin-top:12px;
+      text-align:center;
+      font-size:14px;
+    }
+    .ok{color:var(--ok)}
+    .err{color:var(--err)}
+    .hidden{display:none!important}
+    .headrow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .panelTitle{
+      margin:0;
+      font-size:22px;
+      color:var(--cyan);
+      text-shadow:0 0 10px rgba(0,255,255,.25);
+    }
+    .miniBtn{
+      height:40px;
+      padding:0 12px;
+      border:none;
+      border-radius:12px;
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      cursor:pointer;
+      border:1px solid var(--line);
+    }
+    .info{
+      padding:12px;
+      border-radius:16px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      margin-bottom:14px;
+      line-height:1.7;
+      font-size:13px;
+      color:#d7e3f5;
+    }
+    .countdown{
+      margin-top:8px;
+      font-weight:700;
+      color:var(--cyan);
+      font-size:15px;
+    }
+    .feature{
+      padding:16px;
+      border-radius:18px;
+      margin-bottom:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      position:relative;
+      overflow:hidden;
+    }
+    .feature:before{
+      content:"";
+      position:absolute;
+      width:140px;height:140px;
+      right:-40px;bottom:-40px;
+      background:radial-gradient(circle, rgba(0,255,255,.16), transparent 65%);
+      pointer-events:none;
+    }
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      position:relative;
+      z-index:1;
+    }
+    .name{
+      margin:0;
+      font-size:16px;
+      color:#fff;
+    }
+    .desc{
+      margin:6px 0 0;
+      color:#9fb0c8;
+      font-size:12px;
+      line-height:1.5;
+    }
+    .switch{
+      position:relative;
+      width:58px;
+      height:32px;
+      flex:0 0 58px;
+    }
+    .switch input{display:none}
+    .slider{
+      position:absolute; inset:0;
+      border-radius:999px;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.1);
+      transition:.25s;
+      cursor:pointer;
+    }
+    .slider:before{
+      content:"";
+      position:absolute;
+      width:24px;height:24px;
+      left:4px;top:3px;
+      border-radius:50%;
+      background:#fff;
+      transition:.25s;
+      box-shadow:0 2px 10px rgba(0,0,0,.3);
+    }
+    .switch input:checked + .slider{
+      background:linear-gradient(90deg,#00d9ff,#9900ff);
+      box-shadow:0 0 18px rgba(0,217,255,.25);
+    }
+    .switch input:checked + .slider:before{
+      transform:translateX(25px);
+    }
+    .footer{
+      margin-top:8px;
+      color:#91a4c2;
+      font-size:12px;
+      text-align:center;
+    }
+
+    .overlay{
+      position:fixed; inset:0;
+      background:rgba(3,5,10,.78);
+      backdrop-filter:blur(10px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:100;
+      transition:.25s;
+    }
+    .overlay.hidden{
+      opacity:0;
+      pointer-events:none;
+    }
+    .loaderBox{
+      width:min(88vw,320px);
+      text-align:center;
+      padding:24px;
+      border-radius:24px;
+      background:rgba(11,14,22,.92);
+      border:1px solid rgba(0,255,255,.18);
+      box-shadow:0 0 30px rgba(0,255,255,.12);
+    }
+    .ring{
+      width:74px;height:74px;
+      margin:0 auto 14px;
+      border-radius:50%;
+      border:4px solid rgba(255,255,255,.08);
+      border-top-color:#00e5ff;
+      border-right-color:#a100ff;
+      animation:spin 1s linear infinite;
+    }
+    @keyframes spin{
+      to{transform:rotate(360deg)}
+    }
+    .loadTitle{
+      margin:0;
+      color:var(--cyan);
+      font-size:22px;
+    }
+    .loadSub{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:20px;
+      transform:translateX(-50%) translateY(20px);
+      min-width:220px;
+      max-width:90vw;
+      padding:14px 16px;
+      border-radius:16px;
+      background:rgba(12,15,24,.94);
+      border:1px solid var(--line);
+      color:#fff;
+      text-align:center;
+      z-index:120;
+      opacity:0;
+      pointer-events:none;
+      transition:.25s;
+      box-shadow:0 0 20px rgba(0,0,0,.25);
+    }
+    .toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(0);
+    }
+    .toast.ok{color:var(--ok)}
+    .toast.err{color:var(--err)}
+  </style>
+</head>
+<body>
+  <div id="loading" class="overlay">
+    <div class="loaderBox">
+      <div class="ring"></div>
+      <h2 class="loadTitle">AimTrickHead VIP</h2>
+      <p class="loadSub">Đang khởi động giao diện...</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div class="logo">⚡</div>
+        <h1 class="title">AimTrickHead</h1>
+        <p class="sub">Đăng nhập bằng key để vào bảng điều khiển VIP</p>
+      </div>
+
+      <div class="content">
+        <div id="loginView">
+          <input id="keyInput" class="input" placeholder="Nhập key của bạn">
+          <button class="btn" onclick="dangNhap()">Đăng nhập</button>
+          <div id="msg" class="msg"></div>
+        </div>
+
+        <div id="panelView" class="hidden">
+          <div class="headrow">
+            <h2 class="panelTitle">Bảng Điều Khiển VIP</h2>
+            <button class="miniBtn" onclick="dangXuat()">Thoát</button>
+          </div>
+
+          <div class="info">
+            <div><b>Key:</b> <span id="keyText"></span> <button class="miniBtn" style="height:30px;padding:0 10px;margin-left:8px" onclick="copyKey()">Copy</button></div>
+            <div><b>Thiết bị:</b> <span id="deviceText"></span></div>
+            <div><b>Hết hạn lúc:</b> <span id="expireText"></span></div>
+            <div><b>Lượt còn:</b> <span id="usesText">--</span></div>
+            <div class="countdown">Còn lại: <span id="timeLeft">--:--:--</span></div>
+          </div>
+
+          <div class="feature">
+            <div class="row">
+              <div>
+                <p class="name">Giảm Tình Trạng Rung Tâm</p>
+                <p class="desc">Hiển thị trạng thái mô phỏng ổn định rung tâm.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="f1" onchange="luuTrangThai()">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="row">
+              <div>
+                <p class="name">AimTrickHead</p>
+                <p class="desc">Hiển thị cấu hình mô phỏng AimTrickHead.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="f2" onchange="luuTrangThai()">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="row">
+              <div>
+                <p class="name">Bám Đầu</p>
+                <p class="desc">Hiển thị trạng thái mô phỏng bám đầu.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="f3" onchange="luuTrangThai()">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="row">
+              <div>
+                <p class="name">Nhẹ Tâm</p>
+                <p class="desc">Hiển thị trạng thái mô phỏng nhẹ tâm.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="f4" onchange="luuTrangThai()">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="footer">Trạng thái 4 nút được lưu trên thiết bị hiện tại.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SERVER = "https://cbf3f353-46c7-46d8-99a2-e8cc7beaa358-00-2eewitkby7zl7.janeway.replit.dev";
+
+    const msg = document.getElementById("msg");
+    const loginView = document.getElementById("loginView");
+    const panelView = document.getElementById("panelView");
+    const keyText = document.getElementById("keyText");
+    const deviceText = document.getElementById("deviceText");
+    const expireText = document.getElementById("expireText");
+    const usesText = document.getElementById("usesText");
+    const timeLeft = document.getElementById("timeLeft");
+    const loading = document.getElementById("loading");
+    const toast = document.getElementById("toast");
+
+    let expireAt = 0;
+    let countdownTimer = null;
+    let statusTimer = null;
+
+    function hideLoading() {
+      loading.classList.add("hidden");
+    }
+
+    setTimeout(hideLoading, 1400);
+
+    function showToast(text, type="") {
+      toast.className = "toast show " + type;
+      toast.textContent = text;
+      setTimeout(() => {
+        toast.className = "toast";
+      }, 2200);
+    }
+
+    function getDevice() {
+      let id = localStorage.getItem("ath_device");
+      if (!id) {
+        id = "ios-" + Math.random().toString(36).slice(2, 12);
+        localStorage.setItem("ath_device", id);
+      }
+      return id;
+    }
+
+    function setMsg(text, type="") {
+      msg.className = "msg " + type;
+      msg.textContent = text || "";
+    }
+
+    function saveSession(key) {
+      localStorage.setItem("ath_key", key);
+    }
+
+    function getSession() {
+      return localStorage.getItem("ath_key");
+    }
+
+    function clearSession() {
+      localStorage.removeItem("ath_key");
+    }
+
+    function formatLeft(ms) {
+      if (ms <= 0) return "00:00:00";
+      const s = Math.floor(ms / 1000);
+      const h = String(Math.floor(s / 3600)).padStart(2, "0");
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const sec = String(s % 60).padStart(2, "0");
+      return h + ":" + m + ":" + sec;
+    }
+
+    function batDemNguoc() {
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        const left = expireAt - Date.now();
+        timeLeft.textContent = formatLeft(left);
+
+        if (left <= 0) {
+          showToast("Key đã hết thời gian", "err");
+          setTimeout(() => dangXuat(true), 500);
+        }
+      }, 1000);
+    }
+
+    async function kiemTraNen() {
+      const key = getSession();
+      if (!key) return;
+
+      try {
+        const res = await fetch(SERVER + "/api/status", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({
+            key,
+            device: getDevice()
+          })
+        });
+
+        const data = await res.json();
+
+        if (!data.ok) {
+          showToast(data.msg || "Phiên đã hết hiệu lực", "err");
+          setTimeout(() => dangXuat(true), 700);
+          return;
+        }
+
+        expireAt = data.expireAt;
+        expireText.textContent = data.expireText || "--";
+        usesText.textContent = data.usesLeft ?? "--";
+      } catch (e) {
+      }
+    }
+
+    function moPanel(key, data) {
+      loginView.classList.add("hidden");
+      panelView.classList.remove("hidden");
+
+      keyText.textContent = key;
+      deviceText.textContent = getDevice();
+      expireText.textContent = data.expireText || "--";
+      usesText.textContent = data.usesLeft ?? "--";
+      expireAt = data.expireAt || 0;
+
+      taiTrangThai();
+      batDemNguoc();
+
+      clearInterval(statusTimer);
+      statusTimer = setInterval(kiemTraNen, 15000);
+    }
+
+    function dangXuat(expired = false) {
+      clearSession();
+      clearInterval(countdownTimer);
+      clearInterval(statusTimer);
+      panelView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+      document.getElementById("keyInput").value = "";
+      if (expired) {
+        setMsg("Key đã hết hạn hoặc bị khóa. Vui lòng đăng nhập lại.", "err");
+      } else {
+        setMsg("", "");
+      }
+    }
+
+    async function dangNhap() {
+      const key = document.getElementById("keyInput").value.trim();
+      if (!key) {
+        setMsg("Vui lòng nhập key.", "err");
+        return;
+      }
+
+      setMsg("Đang kiểm tra key...", "");
+
+      try {
+        const res = await fetch(SERVER + "/api/check", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({
+            key,
+            device: getDevice()
+          })
+        });
+
+        const data = await res.json();
+
+        if (!data.ok) {
+          setMsg(data.msg || "Đăng nhập thất bại.", "err");
+          showToast(data.msg || "Đăng nhập thất bại", "err");
+          return;
+        }
+
+        saveSession(key);
+        setMsg("Đăng nhập thành công.", "ok");
+        showToast("Đăng nhập thành công", "ok");
+        moPanel(key, data);
+      } catch (e) {
+        setMsg("Không thể kết nối tới máy chủ.", "err");
+        showToast("Không thể kết nối tới máy chủ", "err");
+      }
+    }
+
+    async function copyKey() {
+      try {
+        await navigator.clipboard.writeText(keyText.textContent);
+        showToast("Đã copy key", "ok");
+      } catch {
+        showToast("Không copy được key", "err");
+      }
+    }
+
+    function luuTrangThai() {
+      const state = {
+        f1: document.getElementById("f1").checked,
+        f2: document.getElementById("f2").checked,
+        f3: document.getElementById("f3").checked,
+        f4: document.getElementById("f4").checked
+      };
+      localStorage.setItem("ath_state_vip", JSON.stringify(state));
+    }
+
+    function taiTrangThai() {
+      try {
+        const state = JSON.parse(localStorage.getItem("ath_state_vip") || "{}");
+        document.getElementById("f1").checked = !!state.f1;
+        document.getElementById("f2").checked = !!state.f2;
+        document.getElementById("f3").checked = !!state.f3;
+        document.getElementById("f4").checked = !!state.f4;
+      } catch {}
+    }
+
+    window.addEventListener("load", async () => {
+      const key = getSession();
+      if (!key) return;
+
+      try {
+        const res = await fetch(SERVER + "/api/status", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({
+            key,
+            device: getDevice()
+          })
+        });
+
+        const data = await res.json();
+
+        if (data.ok) {
+          moPanel(key, data);
+          showToast("Đã khôi phục phiên đăng nhập", "ok");
+        } else {
+          clearSession();
+        }
+      } catch {}
+    });
+  </script>
+</body>
+</html>
